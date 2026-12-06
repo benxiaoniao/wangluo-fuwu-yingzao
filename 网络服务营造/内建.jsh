@@ -24,8 +24,7 @@
         返回 ""
     返回 文本(值)
 
-# 异常 → 可读文本。内置运行期错误的 e.消息 可能是空的（完整诊断在 文本(e) 里），
-# 所以先用 e.消息，没有就退回 文本(e)。
+# 异常 → 一行可读文本：优先 e.消息（0.3.9 起内置错误也有消息），没有就退回 文本(e)
 函数 内建_错误文本(e):
     尝试:
         令 m = 内建_文本(e.消息)
@@ -34,6 +33,13 @@
     捕获 异常 为 忽略:
         令 _ = 忽略
     返回 内建_文本(e)
+
+# 异常 → 完整诊断（错误码 / 文件:行:列 / 调用链），调试页与调试日志用
+函数 内建_错误详情(e):
+    令 全 = 内建_文本(e)
+    如果 全 != "":
+        返回 全
+    返回 内建_错误文本(e)
 
 # HTML 转义（& < > " ' 五个），用于模板变量与属性值
 函数 内建_转义(值):
@@ -77,7 +83,7 @@
         301: "Moved Permanently", 302: "Found", 303: "See Other", 307: "Temporary Redirect", 308: "Permanent Redirect",
         400: "Bad Request", 401: "Unauthorized", 403: "Forbidden", 404: "Not Found",
         405: "Method Not Allowed", 409: "Conflict", 422: "Unprocessable Entity",
-        429: "Too Many Requests",
+        413: "Payload Too Large", 429: "Too Many Requests",
         500: "Internal Server Error", 501: "Not Implemented", 503: "Service Unavailable"
     }
     返回 表.获取(状态, "OK")

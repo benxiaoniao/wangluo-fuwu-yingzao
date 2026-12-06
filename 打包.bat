@@ -24,5 +24,5 @@ echo   包： %ZIP%
 for %%F in ("%ZIP%") do echo   大小： %%~zF 字节
 echo.
 echo 把这个 zip 拷到家里电脑，解压后运行 准备环境.bat 即可。
-echo （家里需先装好基石 0.3.8）
+echo （家里需先装好基石 0.3.9）
 pause
