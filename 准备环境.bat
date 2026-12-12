@@ -15,7 +15,7 @@ if not defined JISHI_EXE {
   if exist "%LOCALAPPDATA%\Programs\jishi\bin\jishi.exe" set "JISHI_EXE=%LOCALAPPDATA%\Programs\jishi\bin\jishi.exe"
 }
 if not defined JISHI_EXE (
-  echo [错误] 没找到 jishi。请先安装基石 0.3.9，默认在 %LOCALAPPDATA%\Programs\jishi\bin
+  echo [错误] 没找到 jishi。请先安装基石 0.3.12，默认在 %LOCALAPPDATA%\Programs\jishi\bin
   echo        安装后重新运行本脚本。
   pause
   exit /b 1
@@ -48,6 +48,7 @@ jishi tests\冒烟_核心.jsh
 jishi tests\冒烟_后台.jsh
 jishi tests\冒烟_040.jsh
 jishi tests\冒烟_050.jsh
+jishi tests\冒烟_060.jsh
 
 echo.
 echo [5/5] 完成！
