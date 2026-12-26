@@ -63,6 +63,7 @@ jishi tests\冒烟_068.jsh
 jishi tests\冒烟_069.jsh
 jishi tests\冒烟_070.jsh
 jishi tests\冒烟_071.jsh
+jishi tests\冒烟_072.jsh
 
 echo.
 echo [5/5] 完成！
