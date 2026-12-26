@@ -66,10 +66,11 @@ jishi tests\冒烟_071.jsh
 jishi tests\冒烟_072.jsh
 jishi tests\冒烟_073.jsh
 jishi tests\冒烟_074.jsh
+jishi tests\冒烟_075.jsh
 
 echo.
 echo [5/5] 完成！
 echo   现在可以： jishi 示例\博客\manage.jsh
-echo   浏览器打开 http://127.0.0.1:8092/   （后台 /后台/ admin/admin123）
+echo   浏览器打开 http://127.0.0.1:8092/   （后台 /后台/ admin/admin123 管理员；编辑/编辑123 编辑）
 echo.
 pause
