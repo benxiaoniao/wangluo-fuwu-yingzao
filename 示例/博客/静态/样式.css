@@ -26,3 +26,10 @@ button:hover{opacity:.9}
 .表单提示{display:block;color:var(--弱);font-size:.8rem;margin-top:.3rem}
 .表单错误{color:#dc2626;font-size:.85rem;margin-top:.3rem}
 .tip{padding:.75rem 1rem;border-radius:.375rem;border-left:4px solid var(--主);background:#eff6ff;margin-bottom:1rem}
+.页脚{max-width:52rem;margin:0 auto;padding:1rem 1.5rem 2rem;color:var(--弱);font-size:.85rem;border-top:1px solid var(--线)}
+.分页{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-top:1rem;font-size:.9rem}
+.分页-信息{color:var(--弱);margin-right:.25rem}
+.分页-项{padding:.25rem .6rem;border:1px solid var(--线);border-radius:.375rem;color:var(--字);text-decoration:none}
+.分页-项:hover{border-color:var(--主);color:var(--主)}
+.分页-当前{padding:.25rem .6rem;border-radius:.375rem;background:var(--主);color:#fff}
+.分页-省略{color:var(--弱)}
