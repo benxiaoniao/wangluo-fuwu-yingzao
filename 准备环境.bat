@@ -12,13 +12,13 @@ echo [1/5] 检查 jishi（基石）...
 set "JISHI_EXE="
 for /f "delims=" %%i in ('where jishi 2^>nul') do set "JISHI_EXE=%%i"
 if not defined JISHI_EXE (
-  if exist "%ProgramFiles%\基石\bin\jishi.exe" set "JISHI_EXE=%ProgramFiles%\基石\bin\jishi.exe"
-)
-if not defined JISHI_EXE (
   if exist "%LOCALAPPDATA%\Programs\jishi\bin\jishi.exe" set "JISHI_EXE=%LOCALAPPDATA%\Programs\jishi\bin\jishi.exe"
 )
 if not defined JISHI_EXE (
-  echo [错误] 没找到 jishi。请先安装基石 0.4.1，默认在 %ProgramFiles%\基石\bin
+  if exist "%ProgramFiles%\基石\bin\jishi.exe" set "JISHI_EXE=%ProgramFiles%\基石\bin\jishi.exe"
+)
+if not defined JISHI_EXE (
+  echo [错误] 没找到 jishi。请先安装基石 0.4.2（默认装在 %%LOCALAPPDATA%%\Programs\jishi\bin）
   echo        安装后重新运行本脚本。
   pause
   exit /b 1
@@ -68,6 +68,7 @@ jishi tests\冒烟_073.jsh
 jishi tests\冒烟_074.jsh
 jishi tests\冒烟_075.jsh
 jishi tests\冒烟_076.jsh
+jishi tests\冒烟_077.jsh
 
 echo.
 echo [5/5] 完成！
