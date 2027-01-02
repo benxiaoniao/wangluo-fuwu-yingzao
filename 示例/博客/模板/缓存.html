@@ -1,0 +1,16 @@
+{% 继承 "基础.html" %}
+{% 块 标题 %}缓存演示 · 我的博客{% 结束块 %}
+{% 块 内容 %}
+<h2>缓存演示</h2>
+<p>当前后端：<b>{{ 统计.后端 }}</b> · 这个页面每刷新一次，访问计数 +1（300 秒后过期）。</p>
+<ul class="文章列表">
+<li><span>访问计数（<code>缓存_计数</code>）</span><span class="浏览">{{ 访问 }}</span></li>
+<li><span>文章总数（<code>缓存_取或算</code>，60 秒内不再查库）</span><span class="浏览">{{ 文章数 }}</span></li>
+<li><span>命中 / 未命中</span><span class="浏览">{{ 统计.命中 }} / {{ 统计.未命中 }}</span></li>
+<li><span>现有键</span><span class="浏览">{% 遍历 k 在 键们 %}{{ k }} {% 结束遍历 %}</span></li>
+</ul>
+<form method="post" action="/缓存">
+<button type="submit">清空缓存</button>
+</form>
+<p class="弱">配置在 <code>manage.jsh</code> 的 <code>配置["缓存"]</code>；换 <code>{"后端": "内存"}</code> 就是进程内缓存。</p>
+{% 结束块 %}
